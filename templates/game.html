@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+    <link href="/static/styles.css" rel="stylesheet">
+    <title>Guess the Number Game</title>
+</head>
+<body>
+    <h1>Guess the Number Game</h1>
+
+    {% if guess == 'f' %}
+        <div>
+            <form method="post" action="/">
+                <input class="input_usual" name="tries" type="text" maxlength="4" required>
+                <button class="submit" type="submit">Submit</button>
+            </form>
+        </div>
+    {% elif guess == 't' %}
+        <div>
+            <h2>Congratulations! You guessed the correct numbers.</h2>
+        </div>
+    {% endif %}
+
+    <h2>Previous Attempts</h2>
+    <ul>
+        {% for hs in his %}
+            <li>
+                Guess: {{ hs.tries }} - A:{{ hs.a }} - B:{{ hs.b }}
+            </li>
+        {% endfor %}
+    </ul>
+
+    <div>
+        <form method="post" action="/new_game">
+            <button class="new_game" type="submit">New Game</button>
+        </form>
+    </div>
+</body>
+</html>
